@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 Gianluigi Tiesi <sherpya@gmail.com>
+# SPDX-License-Identifier: MIT
+
+name: Release
+
+on:
+  push:
+    tags: ['**']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: startsWith(github.ref, 'refs/tags/') && !github.event.deleted
+    runs-on: ubuntu-24.04
+    concurrency: release-${{ github.ref }}
+    steps:
+      - name: Check out NT4SF
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends g++-mingw-w64-i686 nsis python3-pefile
+
+      - name: Build and verify the installer
+        env:
+          NT4SF_TAG: ${{ github.ref_name }}
+        run: |
+          # Use the system Python that owns the python3-pefile package.
+          make -j"$(nproc)" check installer
+          version=$(printf '%s' "$GITHUB_REF_NAME" | LC_ALL=C tr -c 'A-Za-z0-9._-' '-')
+          asset="build/nt4sf-$version-setup.exe"
+          cp build/nt4sf.exe "$asset"
+          echo "ASSET=$asset" >> "$GITHUB_ENV"
+          sha256sum "$asset"
+
+      - name: Publish the installer to GitHub Releases
+        if: ${{ !env.ACT }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if release=$(gh release view --repo "$GITHUB_REPOSITORY" --json assets,isDraft -- "$GITHUB_REF_NAME"); then
+            if ! jq -e --arg name "${ASSET##*/}" 'any(.assets[]; .name == $name)' <<< "$release" >/dev/null; then
+              gh release upload --repo "$GITHUB_REPOSITORY" -- "$GITHUB_REF_NAME" "$ASSET"
+            fi
+            if jq -e '.isDraft' <<< "$release" >/dev/null; then
+              gh release edit --repo "$GITHUB_REPOSITORY" --draft=false -- "$GITHUB_REF_NAME"
+            fi
+          else
+            gh release create --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes -- "$GITHUB_REF_NAME" "$ASSET"
+          fi

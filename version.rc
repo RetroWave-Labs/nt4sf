@@ -1,0 +1,59 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Gianluigi Tiesi <sherpya@gmail.com>
+ * SPDX-License-Identifier: MIT
+ */
+
+#include <winver.h>
+#include "version.h"
+
+#define STRINGIFY_(x) #x
+#define STRINGIFY(x) STRINGIFY_(x)
+
+#if defined(RES_nt4drive)
+# define DESCRIPTION "VirtualBox shared folders filesystem driver"
+#elif defined(RES_nt4sf)
+# define DESCRIPTION "VirtualBox shared folders diagnostic driver"
+#elif defined(RES_nt4boot)
+# define DESCRIPTION "Shared folders service installer"
+#elif defined(RES_nt4mount)
+# define DESCRIPTION "Shared folders temporary mount tool"
+#elif defined(RES_nt4check)
+# define DESCRIPTION "Shared folders filesystem checker"
+#elif defined(RES_nt4test)
+# define DESCRIPTION "Shared folders transport test"
+#else
+# error Unknown NT4SF binary
+#endif
+
+1 VERSIONINFO
+FILEVERSION NT4SF_VERSION_WORDS
+PRODUCTVERSION NT4SF_VERSION_WORDS
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+#if defined(RES_nt4drive) || defined(RES_nt4sf)
+FILETYPE VFT_DRV
+FILESUBTYPE VFT2_DRV_SYSTEM
+#else
+FILETYPE VFT_APP
+FILESUBTYPE VFT2_UNKNOWN
+#endif
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", DESCRIPTION
+            VALUE "FileVersion", NT4SF_FILE_VERSION
+            VALUE "InternalName", STRINGIFY(IMAGE_NAME)
+            VALUE "LegalCopyright", "Copyright (C) 2026 Gianluigi Tiesi <sherpya@gmail.com>"
+            VALUE "OriginalFilename", STRINGIFY(IMAGE_NAME)
+            VALUE "ProductName", "NT4 Shared Folders"
+            VALUE "ProductVersion", NT4SF_RELEASE
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

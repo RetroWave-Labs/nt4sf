@@ -1,0 +1,1 @@
+NT4 Shared Folders: guest read from host.

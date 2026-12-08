@@ -1,0 +1,127 @@
+NT4 Shared Folders for Windows NT 4.0
+Copyright (C) 2026 Gianluigi Tiesi <sherpya@gmail.com>
+
+The original NT4SF sources are available under the MIT license in LICENSE.
+VBOXSRC.ZIP includes that license, this notice and the VirtualBox sources
+used to build the drivers.
+
+VirtualBox Guest Additions
+--------------------------
+
+The default build uses the Shared Folders client in vendor/virtualbox/.
+In VBOXSRC.ZIP the upstream paths start at virtualbox/. The client is
+in src/VBox/Additions/common/VBoxGuest/lib/VBoxGuestR0LibSharedFolders.c
+and its protocol headers are in include/VBox/.
+The HGCM adapter in hgcm.cpp uses the VBoxGuest ring-0 client interface.
+The request builders in shared.cpp and sfdrive.cpp follow the Shared
+Folders client and its public wire format. The upstream client,
+VBoxGuest.h, VBoxGuestLibSharedFolders.h and shflsvc.h carry this MIT notice:
+
+Copyright (C) 2006-2026 Oracle and/or its affiliates.
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT.  IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+Other VirtualBox and IPRT headers used by this build, including iprt/time.h,
+offer GPL-3.0-only OR CDDL-1.0. This package distributes their covered
+portions under CDDL-1.0. The archive contains the corresponding source
+files, with their original notices intact, and VirtualBox's COPYING.CDDL
+and COPYING. Two files in the full upstream tree served as behavioral
+references. VBoxGuestAdditionsNT4.nsh documents the NT 4 service image
+path, and VBoxServiceAutoMount.cpp defines the drive-letter search order.
+
+Toolchain and installer
+-----------------------
+
+The MinGW-w64 NT driver headers come from the ReactOS DDK. The notices in
+ntifs.h, ntddk.h and wdm.h credit Amine Khaldi and Timo Kreuzer and place
+these headers in the public domain. The build uses the GNU compiler runtime
+under the GCC Runtime Library Exception where applicable.
+https://www.gnu.org/licenses/gcc-exception-3.1.html
+
+Setup uses NSIS, its zlib compressor, Modern UI and the System and nsExec
+plug-ins. See https://nsis.sourceforge.io/License for the installer licenses.
+
+The x86 calling code in the NSIS System plug-in carries this notice:
+
+Copyright (c) 2008 Thomas Gaugler <thomas@dadie.net>
+Copyright (c) 2008-2026 NSIS Contributors
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+MinGW-w64 toolchain notice (Zope Public License 2.1)
+
+Copyright 2009-2016 the mingw-w64 project
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+   1. Redistributions in source code must retain the accompanying
+      copyright notice, this list of conditions, and the following
+      disclaimer.
+   2. Redistributions in binary form must reproduce the accompanying
+      copyright notice, this list of conditions, and the following
+      disclaimer in the documentation and/or other materials provided
+      with the distribution.
+   3. Names of the copyright holders must not be used to endorse or
+      promote products derived from this software without prior
+      written permission from the copyright holders.
+   4. The right to distribute this software or to use it for any
+      purpose does not give you the right to use Servicemarks (sm) or
+      Trademarks (tm) of the copyright holders.  Use of them is
+      covered by separate agreement with the copyright holders.
+   5. If any files are modified, you must cause the modified files to
+      carry prominent notices stating that you changed the files and
+      the date of any change.
+
+Disclaimer
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS ``AS IS'' AND ANY
+EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDERS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR
+BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
